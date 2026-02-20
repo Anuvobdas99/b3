@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=440, user-scalable=no">
+<title>Edit Complaint</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+<style>
+:root {
+  --primary: #0B2C6B;
+  --background: #F2F4F8;
+  --card: #FFFFFF;
+  --muted: #6B7280;
+  --border: #E5E7EB;
+}
+body { font-family: 'Plus Jakarta Sans', sans-serif; }
+</style>
+</head>
+
+<body class="bg-neutral-900 min-h-screen flex items-center justify-center">
+
+<div class="w-full max-w-[440px] min-h-screen bg-[var(--background)] flex flex-col shadow-2xl">
+
+  <!-- HEADER -->
+  <div class="bg-[var(--primary)] text-white px-5 pt-10 pb-6 rounded-b-[2rem] shadow-lg">
+    <div class="flex items-center gap-3 mb-4">
+      <button onclick="history.back()" class="text-xl">←</button>
+      <h1 class="text-lg font-semibold">Edit Complaint</h1>
+    </div>
+    <p class="text-sm text-white/70">Complaint ID: #NX-2026-001</p>
+  </div>
+
+  <!-- FORM CONTENT -->
+  <div class="flex-1 px-4 pt-6 pb-24 overflow-y-auto space-y-4">
+
+    <!-- Category -->
+    <div class="bg-[var(--card)] rounded-xl p-4 border border-[var(--border)] shadow-sm">
+      <label class="text-sm font-medium">Category</label>
+      <select class="mt-2 w-full p-2 border border-[var(--border)] rounded-lg text-sm">
+        <option selected>Public Infrastructure & Road Safety</option>
+        <option>Water Supply</option>
+        <option>Electricity</option>
+        <option>Sanitation</option>
+      </select>
+    </div>
+
+    <!-- Description -->
+    <div class="bg-[var(--card)] rounded-xl p-4 border border-[var(--border)] shadow-sm">
+      <label class="text-sm font-medium">Description</label>
+      <textarea rows="4"
+        class="mt-2 w-full p-2 border border-[var(--border)] rounded-lg text-sm resize-none">
+Large pothole reported on Main Street near the intersection of 5th Ave...
+      </textarea>
+    </div>
+
+    <!-- Location -->
+    <div class="bg-[var(--card)] rounded-xl p-4 border border-[var(--border)] shadow-sm">
+      <label class="text-sm font-medium">Location</label>
+      <input type="text"
+        value="Main Street & 5th Ave Intersection"
+        class="mt-2 w-full p-2 border border-[var(--border)] rounded-lg text-sm">
+    </div>
+
+    <!-- Upload Media -->
+    <div class="bg-[var(--card)] rounded-xl p-4 border border-[var(--border)] shadow-sm">
+      <label class="text-sm font-medium">Update Photos</label>
+      <input type="file" multiple
+        class="mt-2 w-full text-sm">
+    </div>
+
+    <!-- Buttons -->
+    <button onclick="saveChanges()"
+      class="w-full bg-[var(--primary)] text-white py-3 rounded-xl shadow-md active:scale-95 transition">
+      Save Changes
+    </button>
+
+    <button onclick="cancelEdit()"
+      class="w-full border border-red-400 text-red-500 py-3 rounded-xl transition">
+      Cancel
+    </button>
+
+  </div>
+
+</div>
+
+<script>
+function saveChanges() {
+  alert("Complaint updated successfully!");
+}
+
+function cancelEdit() {
+  history.back();
+}
+</script>
+
+</body>
+</html>
